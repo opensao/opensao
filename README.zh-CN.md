@@ -25,6 +25,8 @@ opensao init my-game --engine unity  # 添加项目结构，不会覆盖已有�
 opensao check my-game                # 校验 opensao.json 和所有 SKILL.md
 ```
 
+工具装在自定义目录、`doctor` 没找到时，可以指定路径，例如 `OPENSAO_BLENDER=/opt/blender/blender`。
+
 命令只在本机运行，不联网，也不收集数据。
 
 ## 路线图

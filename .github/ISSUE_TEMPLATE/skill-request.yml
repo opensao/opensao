@@ -1,0 +1,25 @@
+name: Skill request
+description: A game-dev task that your agent keeps getting wrong
+labels: [skill]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: What did you ask the agent to do, and where did it go wrong?
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Engine, tool and version
+      placeholder: Unity 6.3, Blender 4.5
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How would you check the result?
+      description: A log line, a measurement, a screenshot. A skill needs a check that can fail.
+    validations:
+      required: true

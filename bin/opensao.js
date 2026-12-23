@@ -36,6 +36,12 @@ function onPath(command) {
   return null;
 }
 
+// OPENSAO_BLENDER=/custom/blender points doctor at a tool in a non-standard folder.
+function fromEnv(id) {
+  const file = process.env[`OPENSAO_${id.toUpperCase().replaceAll("-", "_")}`];
+  return file && fs.existsSync(file) ? file : null;
+}
+
 // Supports a single "*" at the end of the last path segment.
 function inFolders(patterns = []) {
   for (const pattern of patterns) {
@@ -55,7 +61,7 @@ function doctor(args) {
   const tools = JSON.parse(fs.readFileSync(path.join(ASSETS, "tools.json"), "utf8"));
   const found = tools.map((t) => ({
     id: t.id, name: t.name, group: t.group,
-    path: t.commands.map(onPath).find(Boolean) || inFolders(t.folders?.[process.platform]),
+    path: fromEnv(t.id) || t.commands.map(onPath).find(Boolean) || inFolders(t.folders?.[process.platform]),
   }));
   if (flags["--json"]) {
     console.log(JSON.stringify({ version: VERSION, tools: found }, null, 2));

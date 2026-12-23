@@ -47,6 +47,12 @@ test("doctor --json lists every tool", () => {
   assert.equal(report.tools.length, JSON.parse(fs.readFileSync(path.join(root, "assets/tools.json"), "utf8")).length);
 });
 
+test("doctor accepts a path from the environment", () => {
+  const env = { ...process.env, OPENSAO_BLENDER: root };
+  const result = spawnSync(process.execPath, [path.join(root, "bin/opensao.js"), "doctor", "--json"], { encoding: "utf8", env });
+  assert.equal(JSON.parse(result.stdout).tools.find((t) => t.id === "blender").path, root);
+});
+
 test("bad usage exits with 2", () => {
   for (const args of [["nope"], ["init", "--engine"], ["init", "--engine", "x"], ["check", "a", "b"], ["doctor", "--x"]]) assert.equal(run(...args).status, 2);
 });

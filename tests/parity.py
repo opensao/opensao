@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-ENV = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+ENV = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "OPENSAO_GIT_LFS": __file__, "OPENSAO_GODOT": "/missing"}
 NODE = ["node", str(ROOT / "bin" / "opensao.js")]
 PYTHON = [sys.executable, "-m", "opensao"]
 
@@ -39,8 +39,8 @@ def main():
             same = run(NODE, case, dirs[0]) == run(PYTHON, case, dirs[1]) and tree(dirs[0]) == tree(dirs[1])
             failures += not same
             print("same" if same else "DIFF", " ".join(case))
-        found = [{t["id"]: bool(t["path"]) for t in json.loads(run(cli, ["doctor", "--json"], temp)[1])["tools"]} for cli in (NODE, PYTHON)]
-        failures += found[0] != found[1]
+        found = [{t["id"]: t["path"] == __file__ or bool(t["path"]) for t in json.loads(run(cli, ["doctor", "--json"], temp)[1])["tools"]} for cli in (NODE, PYTHON)]
+        failures += found[0] != found[1] or not found[0]["git-lfs"]
         print("same" if found[0] == found[1] else "DIFF", "doctor --json")
     print(f"RESULT: {failures} difference(s)")
     return 1 if failures else 0

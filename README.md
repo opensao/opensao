@@ -25,6 +25,8 @@ opensao init my-game --engine unity  # add the project layout; existing files ar
 opensao check my-game                # validate opensao.json and every SKILL.md
 ```
 
+If `doctor` misses a tool in a custom folder, set its path, for example `OPENSAO_BLENDER=/opt/blender/blender`.
+
 `init` creates plain files that any agent can read:
 
 | File | Purpose |

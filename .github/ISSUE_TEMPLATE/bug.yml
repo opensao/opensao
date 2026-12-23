@@ -1,0 +1,26 @@
+name: Bug report
+description: A command failed or gave a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the command, the output, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `opensao doctor`
+      description: Paths can contain your user name. Remove it before you paste.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Installed from
+      options: [npm, PyPI, source]
+    validations:
+      required: true

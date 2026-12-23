@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -29,6 +30,12 @@ class UsageError(Exception):
     pass
 
 
+def _from_env(tool_id):
+    """OPENSAO_BLENDER=/custom/blender points doctor at a tool in a non-standard folder."""
+    file = os.environ.get(f"OPENSAO_{tool_id.upper().replace('-', '_')}")
+    return file if file and Path(file).exists() else None
+
+
 def _in_folders(patterns):
     """Supports a single "*" at the end of the last path segment."""
     for pattern in patterns:
@@ -47,7 +54,7 @@ def doctor(args):
     flags, _ = _parse(args, {"--json": False}, 0)
     found = []
     for tool in json.loads((ASSETS / "tools.json").read_text(encoding="utf-8")):
-        path = next(filter(None, map(shutil.which, tool["commands"])), None)
+        path = _from_env(tool["id"]) or next(filter(None, map(shutil.which, tool["commands"])), None)
         path = path or _in_folders(tool.get("folders", {}).get(PLATFORM, []))
         found.append({"id": tool["id"], "name": tool["name"], "group": tool["group"], "path": path})
     if flags["--json"]:
