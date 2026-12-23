@@ -17,6 +17,12 @@ pip install opensao       # or Python 3.9 or later
 
 Both packages provide the same `opensao` command and have no runtime dependencies. You need only one.
 
+If the package you want is not published yet, run the latest source with Node.js and Git:
+
+```bash
+npx github:opensao/opensao doctor
+```
+
 ## Use
 
 ```bash

@@ -17,6 +17,12 @@ pip install opensao       # 或 Python 3.9 及以上
 
 两个包提供同一个 `opensao` 命令，没有运行时依赖，装一个即可。
 
+如果要用的包还没发布，可以用 Node.js 和 Git 直接运行最新源码：
+
+```bash
+npx github:opensao/opensao doctor
+```
+
 ## 使用
 
 ```bash
