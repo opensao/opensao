@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "my-game",
+  "engine": "undecided",
+  "brief": "docs/game-brief.md",
+  "skills": "skills"
+}

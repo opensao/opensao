@@ -1,0 +1,17 @@
+[
+  { "id": "unity", "name": "Unity", "group": "engine", "commands": ["Unity", "unity-editor"],
+    "folders": { "win32": ["C:/Program Files/Unity/Hub/Editor/*"], "darwin": ["/Applications/Unity/Hub/Editor/*"], "linux": ["~/Unity/Hub/Editor/*"] } },
+  { "id": "unreal", "name": "Unreal Engine", "group": "engine", "commands": ["UnrealEditor", "UnrealEditor-Cmd"],
+    "folders": { "win32": ["C:/Program Files/Epic Games/UE_*"], "darwin": ["/Users/Shared/Epic Games/UE_*"] } },
+  { "id": "godot", "name": "Godot", "group": "engine", "commands": ["godot", "godot4"],
+    "folders": { "darwin": ["/Applications/Godot*"] } },
+  { "id": "blender", "name": "Blender", "group": "asset", "commands": ["blender"],
+    "folders": { "win32": ["C:/Program Files/Blender Foundation/Blender *"], "darwin": ["/Applications/Blender*"] } },
+  { "id": "ffmpeg", "name": "FFmpeg", "group": "asset", "commands": ["ffmpeg"] },
+  { "id": "claude", "name": "Claude Code", "group": "agent", "commands": ["claude"] },
+  { "id": "codex", "name": "Codex CLI", "group": "agent", "commands": ["codex"] },
+  { "id": "gemini", "name": "Gemini CLI", "group": "agent", "commands": ["gemini"] },
+  { "id": "opencode", "name": "OpenCode", "group": "agent", "commands": ["opencode"] },
+  { "id": "git", "name": "Git", "group": "base", "commands": ["git"] },
+  { "id": "git-lfs", "name": "Git LFS", "group": "base", "commands": ["git-lfs"] }
+]

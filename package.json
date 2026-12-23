@@ -1,0 +1,17 @@
+{
+  "name": "opensao",
+  "version": "0.0.1",
+  "description": "Open Studio for Agent Ops: an agent-neutral harness for building games with AI coding agents.",
+  "keywords": ["game-development", "ai-agents", "agent-harness", "agent-skills", "unity", "unreal", "godot", "blender"],
+  "homepage": "https://github.com/opensao/opensao#readme",
+  "bugs": "https://github.com/opensao/opensao/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/opensao/opensao.git" },
+  "license": "Apache-2.0",
+  "author": "The OpenSAO Authors",
+  "type": "module",
+  "bin": { "opensao": "bin/opensao.js" },
+  "files": ["bin", "assets", "NOTICE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/cli.test.mjs" },
+  "publishConfig": { "access": "public" }
+}

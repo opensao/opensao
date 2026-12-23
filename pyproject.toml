@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opensao"
+version = "0.0.1"
+description = "Open Studio for Agent Ops: an agent-neutral harness for building games with AI coding agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "The OpenSAO Authors" }]
+keywords = ["game-development", "ai-agents", "agent-harness", "agent-skills", "unity", "unreal", "godot", "blender"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment",
+  "Topic :: Software Development :: Code Generators",
+]
+
+[project.urls]
+Homepage = "https://github.com/opensao/opensao"
+Issues = "https://github.com/opensao/opensao/issues"
+
+[project.scripts]
+opensao = "opensao.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opensao"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"assets" = "opensao/assets"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "assets", "README.md", "LICENSE", "NOTICE"]
