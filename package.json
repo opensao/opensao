@@ -1,5 +1,5 @@
 {
-  "name": "opensao",
+  "name": "@opensao/cli",
   "version": "0.0.1",
   "description": "Open Studio for Agent Ops: an agent-neutral harness for building games with AI coding agents.",
   "keywords": ["game-development", "ai-agents", "agent-harness", "agent-skills", "unity", "unreal", "godot", "blender"],
