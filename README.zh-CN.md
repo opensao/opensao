@@ -10,19 +10,12 @@
 
 ## 安装
 
-用 Python 3.9 及以上安装：
-
 ```bash
-pip install opensao
+npm install -g @opensao/cli    # Node.js 18 及以上
+pip install opensao            # 或 Python 3.9 及以上
 ```
 
-也可以用 Node.js 18 及以上和 Git 直接运行最新源码，不用安装：
-
-```bash
-npx github:opensao/opensao doctor
-```
-
-两种方式提供同一个 `opensao` 命令，没有运行时依赖，选一个即可。目前还没有 npm 包。
+两个包提供同一个 `opensao` 命令，没有运行时依赖，装一个即可。不想安装的话，可以直接运行 `npx @opensao/cli doctor`。
 
 ## 使用
 
