@@ -10,18 +10,19 @@ Coding agents can write game code, but they often stop when it compiles. They sk
 
 ## Install
 
+With Python 3.9 or later:
+
 ```bash
-npm install -g opensao    # Node.js 18 or later
-pip install opensao       # or Python 3.9 or later
+pip install opensao
 ```
 
-Both packages provide the same `opensao` command and have no runtime dependencies. You need only one.
-
-If the package you want is not published yet, run the latest source with Node.js and Git:
+Or run the latest source with Node.js 18 or later and Git, without installing:
 
 ```bash
 npx github:opensao/opensao doctor
 ```
+
+Both provide the same `opensao` command and have no runtime dependencies. You need only one. There is no npm package yet.
 
 ## Use
 
